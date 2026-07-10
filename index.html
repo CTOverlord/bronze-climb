@@ -125,6 +125,8 @@
   }
 
   .headerbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .idcol { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
+  .themebtn { padding: 4px 10px; font-size: 15px; line-height: 1.4; border-radius: 999px; }
   .medal {
     width: 52px; height: 52px; flex: none;
     border-radius: 50%;
@@ -429,7 +431,10 @@
         <h1>Bronze</h1>
         <p class="muted">Whakatipu High School</p>
       </div>
-      <div class="medal">BRONZE</div>
+      <div class="idcol">
+        <div class="medal">BRONZE</div>
+        <button class="btn themebtn" id="themebtn" aria-label="Switch between light and dark colours">☀️</button>
+      </div>
     </div>
     <div class="mtnwrap">
       <svg class="mtn" viewBox="0 0 360 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -729,7 +734,8 @@
       goals: { physical: "", skill: "", service: "" },
       notes: { physical: [], skill: [], service: [] },
       logs: { physical: [], skill: [], service: [] },
-      seen: null
+      seen: null,
+      theme: "dark"
     };
     try {
       var raw = localStorage.getItem(KEY);
@@ -742,6 +748,7 @@
         if (s.notes) SECS.forEach(function (x) { base.notes[x] = s.notes[x] || []; });
         if (s.logs) SECS.forEach(function (x) { base.logs[x] = s.logs[x] || []; });
         if (s.seen) base.seen = s.seen;
+        if (s.theme === "light" || s.theme === "dark") base.theme = s.theme;
       }
     } catch (e) {}
     return base;
@@ -1104,6 +1111,19 @@
     state.seen = BADGES.filter(function (b) { return b.test(); }).map(function (b) { return b.id; });
     save();
   }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themebtn").textContent = t === "dark" ? "☀️" : "🌙";
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#16202c" : "#f6f8fa");
+  }
+  document.getElementById("themebtn").addEventListener("click", function () {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    save();
+    applyTheme(state.theme);
+  });
+  applyTheme(state.theme);
+
   buildAllChecklists();
   renderAll(false);
 
