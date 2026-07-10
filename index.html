@@ -1,0 +1,1097 @@
+<title>Bronze | Duke of Ed</title>
+<style>
+  :root {
+    --ground: #f6f8fa;
+    --card: #ffffff;
+    --ink: #1d2a38;
+    --ink-soft: #5a6b7d;
+    --line: #dde5ec;
+    --bronze: #a4692f;
+    --bronze-soft: #f0e2d2;
+    --bronze-deep: #7e4e20;
+    --done: #3e7c5b;
+    --done-soft: #ddeee5;
+    --dot-empty: #e3eaf1;
+    --shadow: 0 1px 3px rgba(29, 42, 56, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0f1620;
+      --card: #18222e;
+      --ink: #e8edf3;
+      --ink-soft: #93a3b4;
+      --line: #26323f;
+      --bronze: #c98a4b;
+      --bronze-soft: #33261a;
+      --bronze-deep: #e0a468;
+      --done: #63b98d;
+      --done-soft: #1c3229;
+      --dot-empty: #232f3c;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0f1620;
+    --card: #18222e;
+    --ink: #e8edf3;
+    --ink-soft: #93a3b4;
+    --line: #26323f;
+    --bronze: #c98a4b;
+    --bronze-soft: #33261a;
+    --bronze-deep: #e0a468;
+    --done: #63b98d;
+    --done-soft: #1c3229;
+    --dot-empty: #232f3c;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-theme="light"] {
+    --ground: #f6f8fa;
+    --card: #ffffff;
+    --ink: #1d2a38;
+    --ink-soft: #5a6b7d;
+    --line: #dde5ec;
+    --bronze: #a4692f;
+    --bronze-soft: #f0e2d2;
+    --bronze-deep: #7e4e20;
+    --done: #3e7c5b;
+    --done-soft: #ddeee5;
+    --dot-empty: #e3eaf1;
+    --shadow: 0 1px 3px rgba(29, 42, 56, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    font-weight: 700;
+    margin: 0;
+  }
+  h1 {
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 2px 0 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  p { margin: 0; }
+  .muted { color: var(--ink-soft); font-size: 14px; }
+  .small { font-size: 13px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .headerbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .medal {
+    width: 52px; height: 52px; flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--bronze-deep), var(--bronze) 60%);
+    display: grid; place-items: center;
+    color: #fff7ee; font-weight: 800; font-size: 12px;
+    letter-spacing: 0.08em;
+    box-shadow: var(--shadow);
+  }
+
+  .mtnwrap { margin-top: 4px; }
+  .mtn { width: 100%; height: auto; display: block; }
+  .altline {
+    display: flex; align-items: baseline; gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .altbig {
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    font-size: 26px; font-weight: 800;
+  }
+  .altline .muted { font-size: 13px; }
+  .chiprow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chip {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .chip.hot { color: var(--bronze); border-color: var(--bronze); }
+
+  .sectionhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .tag.big6 { color: var(--bronze); }
+
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--dot-empty);
+    border: none;
+  }
+  .dot.filled { background: var(--bronze); }
+  .dot.next { outline: 2px dashed var(--bronze); outline-offset: -2px; }
+
+  .rowline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .counter { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    font: inherit;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .btn:focus-visible, .dot:focus-visible, .tabbtn:focus-visible,
+  .check:focus-visible, .pill:focus-visible, .linkbtn:focus-visible,
+  .goalinput:focus-visible, .noteinput:focus-visible, .pastebox:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 2px;
+  }
+  .btn.primary {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #fff7ee;
+  }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+
+  .banner {
+    background: var(--done-soft);
+    color: var(--done);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .note {
+    background: var(--bronze-soft);
+    color: var(--bronze-deep);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .pillrow { display: flex; gap: 8px; margin-top: 10px; }
+  .pill {
+    flex: 1;
+    font: inherit; font-size: 13px; font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .pill.on {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #fff7ee;
+  }
+
+  .goalinput {
+    width: 100%;
+    margin-top: 10px;
+    font: inherit; font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+  .goalinput::placeholder { color: var(--ink-soft); opacity: 0.7; }
+
+  .noteform { display: none; gap: 8px; margin-top: 10px; }
+  .noteform.open { display: flex; }
+  .noteinput {
+    flex: 1;
+    font: inherit; font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--ground);
+    color: var(--ink);
+    min-width: 0;
+  }
+  .notesline {
+    margin-top: 10px;
+    font-size: 13px; color: var(--ink-soft);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .notesline .latest { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .linkbtn {
+    background: none; border: none;
+    color: var(--bronze); font-weight: 700; font-size: 13px;
+    cursor: pointer; padding: 4px; flex: none;
+  }
+
+  ul.clean { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  ul.clean li { padding-left: 18px; position: relative; font-size: 14px; }
+  ul.clean li::before {
+    content: "";
+    position: absolute; left: 0; top: 8px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bronze);
+  }
+  ul.clean li strong { display: block; }
+  ul.clean li span { color: var(--ink-soft); }
+
+  .checklist { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+  .check {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 4px;
+    border: none; background: none;
+    font: inherit; text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    border-bottom: 1px solid var(--line);
+  }
+  .check:last-child { border-bottom: none; }
+  .check .box {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--line);
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 800;
+    color: transparent;
+    margin-top: 1px;
+  }
+  .check.done .box {
+    background: var(--done);
+    border-color: var(--done);
+    color: #fff;
+  }
+  .check.done .lbl { color: var(--ink-soft); text-decoration: line-through; }
+  .check .lbl strong { display: block; font-size: 14px; font-weight: 700; }
+  .check .lbl span { font-size: 13px; color: var(--ink-soft); }
+
+  .missionbar {
+    height: 8px; border-radius: 4px;
+    background: var(--dot-empty);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .missionbar > div { height: 100%; background: var(--bronze); border-radius: 4px; }
+
+  .badgegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .badge {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .badge .bico { font-size: 24px; line-height: 1.2; }
+  .badge .bname { font-size: 11px; font-weight: 800; margin-top: 4px; }
+  .badge .bdesc { font-size: 10px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+  .badge.locked { opacity: 0.35; filter: grayscale(1); }
+  .badge.earned { border-color: var(--bronze); background: var(--bronze-soft); }
+
+  .medalrow { display: flex; gap: 10px; margin-top: 12px; }
+  .mlevel {
+    flex: 1; text-align: center;
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 4px 10px;
+    font-size: 12px; font-weight: 700;
+  }
+  .mlevel .mm {
+    width: 36px; height: 36px; border-radius: 50%;
+    margin: 0 auto 6px;
+    display: grid; place-items: center;
+    color: #fff; font-size: 14px;
+  }
+  .mlevel .sub { display: block; font-weight: 400; font-size: 11px; color: var(--ink-soft); }
+  .mlevel.now { border-color: var(--bronze); }
+  .mlevel.now .mm { background: radial-gradient(circle at 35% 30%, var(--bronze-deep), var(--bronze) 60%); }
+  .mlevel.later { opacity: 0.55; }
+  .mlevel.later .mm { background: var(--ink-soft); }
+
+  .pastebox {
+    width: 100%;
+    margin-top: 10px;
+    font: inherit; font-size: 13px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--ground);
+    color: var(--ink);
+    min-height: 60px;
+    resize: vertical;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%; transform: translateX(-50%);
+    bottom: 88px;
+    background: var(--ink); color: var(--ground);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .toast { transition: none; }
+  }
+
+  #confetti {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 55;
+  }
+
+  .tabbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    z-index: 10;
+  }
+  .tabbar .inner { display: flex; width: 100%; max-width: 480px; }
+  .tabbtn {
+    flex: 1;
+    border: none; background: none;
+    font: inherit; font-size: 12px; font-weight: 700;
+    color: var(--ink-soft);
+    padding: 8px 2px;
+    cursor: pointer;
+    border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .tabbtn .ico { font-size: 20px; line-height: 1; }
+  .tabbtn.on { color: var(--bronze); background: var(--bronze-soft); }
+
+  .tabpane { display: none; flex-direction: column; gap: 16px; }
+  .tabpane.on { display: flex; }
+</style>
+
+<div id="app">
+  <header>
+    <div class="headerbar">
+      <div>
+        <p class="eyebrow">Duke of Edinburgh's Hillary Award</p>
+        <h1>Bronze</h1>
+        <p class="muted">Whakatipu High School</p>
+      </div>
+      <div class="medal">BRONZE</div>
+    </div>
+    <div class="mtnwrap">
+      <svg class="mtn" viewBox="0 0 360 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6,112 C60,104 95,80 140,74 C185,68 205,50 250,44 C295,38 315,24 332,16 L360,36 L360,132 L6,132 Z" fill="var(--dot-empty)"></path>
+        <path id="ridge" d="M6,112 C60,104 95,80 140,74 C185,68 205,50 250,44 C295,38 315,24 332,16" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"></path>
+        <path id="ridgedone" d="M6,112 C60,104 95,80 140,74 C185,68 205,50 250,44 C295,38 315,24 332,16" fill="none" stroke="var(--bronze)" stroke-width="2.5" stroke-linecap="round"></path>
+        <g id="flag" opacity="0.35">
+          <line x1="332" y1="16" x2="332" y2="2" stroke="var(--ink-soft)" stroke-width="1.5"></line>
+          <path d="M332,2 L344,6 L332,10 Z" fill="var(--bronze)"></path>
+        </g>
+        <circle id="climber" r="5.5" fill="var(--bronze)" stroke="var(--card)" stroke-width="2"></circle>
+      </svg>
+    </div>
+    <div class="altline">
+      <span class="altbig" id="altnow">0 m</span>
+      <span class="muted">of 1,748 m, the height of Ben Lomond</span>
+    </div>
+    <div class="chiprow" id="chiprow"></div>
+  </header>
+
+  <div class="tabpane on" id="pane-home">
+    <div class="card" id="missioncard">
+      <div class="sectionhead"><h2>Mission: Base Camp</h2><span class="tag" id="missiontag"></span></div>
+      <p class="muted small">Five moves to get off the ground. Each one is worth altitude, and once they're done the rest is just weeks on the board.</p>
+      <div class="missionbar"><div id="missionfill" style="width:0%"></div></div>
+      <div class="checklist" id="missionlist"></div>
+      <div class="banner" id="missiondone" hidden>Base Camp complete. You're officially climbing.</div>
+    </div>
+
+    <div class="card">
+      <h2>Your six month section</h2>
+      <p class="muted">Two sections run 13 weeks, one runs 26. Physical is the smart pick, you train five days a week anyway.</p>
+      <div class="pillrow" id="big6row">
+        <button class="pill" data-big6="physical">Physical</button>
+        <button class="pill" data-big6="skill">Skill</button>
+        <button class="pill" data-big6="service">Service</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-physical">
+      <div class="sectionhead"><h2>Physical Recreation</h2><span class="tag" id="tag-physical"></span></div>
+      <p class="muted small">Ski training, hockey or swimming. Pick one, set a goal, log a week each time you've done your hour (you'll have done ten).</p>
+      <input class="goalinput" data-goal="physical" placeholder="Her goal, e.g. top 10 at Nationals" />
+      <div class="dots" id="dots-physical"></div>
+      <div class="rowline">
+        <span class="muted small" id="count-physical"></span>
+        <div class="counter">
+          <button class="btn" data-minus="physical" aria-label="Remove a week from Physical">&minus;</button>
+          <button class="btn primary" data-plus="physical">Log a week</button>
+        </div>
+      </div>
+      <div class="noteform" id="noteform-physical">
+        <input class="noteinput" id="noteinput-physical" placeholder="What did you work on? (optional)" />
+        <button class="btn" data-notesave="physical">Save</button>
+      </div>
+      <div class="notesline" id="notes-physical" hidden>
+        <span class="latest" id="noteslatest-physical"></span>
+        <button class="linkbtn" data-notecopy="physical">Copy for ORB</button>
+      </div>
+      <div class="banner" id="done-physical" hidden>Section complete. Ask your assessor to write their report in the ORB.</div>
+    </div>
+
+    <div class="card" id="card-skill">
+      <div class="sectionhead"><h2>Skill</h2><span class="tag" id="tag-skill"></span></div>
+      <p class="muted small">Something non-physical you get better at. Piano is perfect.</p>
+      <input class="goalinput" data-goal="skill" placeholder="Her goal, e.g. pass the next piano grade" />
+      <div class="dots" id="dots-skill"></div>
+      <div class="rowline">
+        <span class="muted small" id="count-skill"></span>
+        <div class="counter">
+          <button class="btn" data-minus="skill" aria-label="Remove a week from Skill">&minus;</button>
+          <button class="btn primary" data-plus="skill">Log a week</button>
+        </div>
+      </div>
+      <div class="noteform" id="noteform-skill">
+        <input class="noteinput" id="noteinput-skill" placeholder="What did you work on? (optional)" />
+        <button class="btn" data-notesave="skill">Save</button>
+      </div>
+      <div class="notesline" id="notes-skill" hidden>
+        <span class="latest" id="noteslatest-skill"></span>
+        <button class="linkbtn" data-notecopy="skill">Copy for ORB</button>
+      </div>
+      <div class="banner" id="done-skill" hidden>Section complete. Ask your assessor to write their report in the ORB.</div>
+    </div>
+
+    <div class="card" id="card-service">
+      <div class="sectionhead"><h2>Voluntary Service</h2><span class="tag" id="tag-service"></span></div>
+      <p class="muted small">The new one to set up. Unpaid help for your community, about an hour a week. Ideas in the Sections tab.</p>
+      <input class="goalinput" data-goal="service" placeholder="Her pick, e.g. coach junior hockey on Saturdays" />
+      <div class="dots" id="dots-service"></div>
+      <div class="rowline">
+        <span class="muted small" id="count-service"></span>
+        <div class="counter">
+          <button class="btn" data-minus="service" aria-label="Remove a week from Service">&minus;</button>
+          <button class="btn primary" data-plus="service">Log a week</button>
+        </div>
+      </div>
+      <div class="noteform" id="noteform-service">
+        <input class="noteinput" id="noteinput-service" placeholder="What did you do? (optional)" />
+        <button class="btn" data-notesave="service">Save</button>
+      </div>
+      <div class="notesline" id="notes-service" hidden>
+        <span class="latest" id="noteslatest-service"></span>
+        <button class="linkbtn" data-notecopy="service">Copy for ORB</button>
+      </div>
+      <div class="banner" id="done-service" hidden>Section complete. Ask your assessor to write their report in the ORB.</div>
+    </div>
+
+    <div class="card">
+      <div class="sectionhead"><h2>Adventurous Journey</h2><span class="tag">3 milestones</span></div>
+      <p class="muted small">Two days, one night, with your team. The summit push. Details in the Journey tab.</p>
+      <div class="checklist" id="ajlist"></div>
+    </div>
+
+    <div class="card">
+      <div class="sectionhead"><h2>Badges</h2><span class="tag" id="badgecount"></span></div>
+      <div class="badgegrid" id="badgegrid"></div>
+    </div>
+
+    <div class="card">
+      <p class="small muted">This app is your planner and week counter. The official record is the <strong>Online Record Book</strong> (ORB), log everything there too or it does not count.</p>
+    </div>
+  </div>
+
+  <div class="tabpane" id="pane-sections">
+    <div class="card">
+      <h2>The game plan</h2>
+      <p class="muted small">You already do most of what Bronze asks for. The trick is picking the right activity for each section, because one activity can only count once.</p>
+      <ul class="clean">
+        <li><strong>Physical: ski training</strong><span>You are on the NZ Youth Ski Team and train five days a week, so make this your 26 week section. It runs on its own. Hockey or swimming work too if you would rather. Assessor: your ski coach.</span></li>
+        <li><strong>Skill: piano</strong><span>13 weeks of what you already practise. Set a clear goal, a new grade, an exam, or performing at an event. Assessor: your piano teacher.</span></li>
+        <li><strong>Service: the new one</strong><span>13 weeks of unpaid community help. Pick from the ideas below, ideally something you can keep doing through winter.</span></li>
+      </ul>
+      <div class="note">Rule of thumb: playing hockey is Physical, but coaching or umpiring junior hockey is Service. Same sport, different activity, and that is allowed.</div>
+    </div>
+
+    <div class="card">
+      <h2>Service ideas near home</h2>
+      <ul class="clean">
+        <li><strong>Coach or umpire junior hockey</strong><span>Wakatipu Hockey always needs helpers with the young grades. Uses what you already know.</span></li>
+        <li><strong>Help with kids' snow sports</strong><span>Volunteer with junior programmes or adaptive snow sports at Coronet or the Remarkables. Ask your ski club.</span></li>
+        <li><strong>Whakatipu Wildlife Trust</strong><span>Predator trap lines and planting days around the basin. Outdoorsy and flexible around training.</span></li>
+        <li><strong>Help at junior swim sessions</strong><span>Assist a learn-to-swim class or club night at Alpine Aqualand.</span></li>
+        <li><strong>School service</strong><span>Peer tutoring, helping run a sports day, or supporting a younger music student with piano.</span></li>
+        <li><strong>Community groups</strong><span>Community garden, food rescue, or event marshalling for local races and fun runs.</span></li>
+      </ul>
+      <div class="note">It must be unpaid, roughly an hour a week for 13 weeks, and someone there (not a parent) needs to be your assessor.</div>
+    </div>
+
+    <div class="card">
+      <h2>What counts from what you already do</h2>
+      <ul class="clean">
+        <li><strong>Training counts from the day you start the Award</strong><span>You cannot backdate hours, but ski training, hockey and piano all count going forward from sign-up. Starting is the whole trick.</span></li>
+        <li><strong>One hour a week is the floor</strong><span>You train way past it. What matters is logging regularly in the ORB and showing progress toward your goal.</span></li>
+        <li><strong>Pick one per section</strong><span>Swimming and hockey do not stop being fun, they just are not on the scoresheet if ski training is your Physical pick.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tabpane" id="pane-journey">
+    <div class="card">
+      <h2>Adventurous Journey</h2>
+      <p class="muted small">The compulsory outdoor part: two days and one night away with a small team, planning your own route, carrying your gear and cooking your own food. You do training first, then a practice journey, then the real (qualifying) one.</p>
+      <div class="checklist" id="ajlist2"></div>
+      <div class="note">School usually organises this as a group, so ask the Award coordinator early which term the Bronze journeys run. Being on the ski team, aim for spring or autumn so it does not collide with the snow season.</div>
+    </div>
+
+    <div class="card">
+      <h2>Journey ideas around the Whakatipu</h2>
+      <ul class="clean">
+        <li><strong>Moke Lake and Lake Dispute circuit</strong><span>Classic Bronze overnight territory, close to town with a campsite at Moke Lake.</span></li>
+        <li><strong>Routeburn Flats Hut</strong><span>Walk in, stay the night, walk out. A proper Great Walk without the full commitment.</span></li>
+        <li><strong>Greenstone Hut</strong><span>A gentler valley walk with a good hut, ideal for a qualifying journey.</span></li>
+        <li><strong>Training day walks</strong><span>Sawpit Gully, Mt Crichton Loop, Queenstown Hill or Ben Lomond for fitness and navigation practice.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Gear checklist</h2>
+      <div class="checklist" id="gearlist"></div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="pane-steps">
+    <div class="card">
+      <h2>Getting started</h2>
+      <p class="muted small">Nine steps from zero to Bronze. They really are in this order. The first five are your Base Camp mission on the Progress tab.</p>
+      <div class="checklist" id="stepslist"></div>
+    </div>
+
+    <div class="card">
+      <h2>The ladder</h2>
+      <p class="muted small">Bronze is level one. Finish it this year and Silver opens at 15, Gold at 16. Everything you learn about logging and assessors carries straight over.</p>
+      <div class="medalrow">
+        <div class="mlevel now"><span class="mm">B</span>Bronze<span class="sub">now, age 14</span></div>
+        <div class="mlevel later"><span class="mm">S</span>Silver<span class="sub">from 15</span></div>
+        <div class="mlevel later"><span class="mm">G</span>Gold<span class="sub">from 16</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="muted small">Progress lives only on this phone. Copy a backup code every now and then and paste it somewhere safe (Notes, a message to Dad). To restore, paste a code below.</p>
+      <div class="rowline" style="margin-top:10px">
+        <button class="btn" id="backupbtn">Copy backup code</button>
+        <button class="btn" id="restorebtn">Restore</button>
+      </div>
+      <textarea class="pastebox" id="pastebox" placeholder="Paste a backup code here, then tap Restore"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Put this on your home screen</h2>
+      <p class="muted small">In Safari tap Share, then <strong>Add to Home Screen</strong>. On Android open the browser menu and choose <strong>Add to Home screen</strong>. It will sit next to your other apps.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" width="0" height="0"></canvas>
+
+<nav class="tabbar" aria-label="App sections">
+  <div class="inner">
+    <button class="tabbtn on" data-tab="home"><span class="ico" aria-hidden="true">&#9968;</span>Climb</button>
+    <button class="tabbtn" data-tab="sections"><span class="ico" aria-hidden="true">&#128161;</span>Sections</button>
+    <button class="tabbtn" data-tab="journey"><span class="ico" aria-hidden="true">&#129406;</span>Journey</button>
+    <button class="tabbtn" data-tab="steps"><span class="ico" aria-hidden="true">&#128203;</span>Steps</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var KEY = "dofe-bronze-v1";
+  var SUMMIT = 1748;
+  var M_PER_WEEK = 30;   // 52 weeks  = 1560 m
+  var M_PER_STEP = 12;   // 9 steps   = 108 m
+  var M_AJ = { "aj-train": 20, "aj-practice": 25, "aj-qualify": 35 }; // 80 m
+  var SECS = ["physical", "skill", "service"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var AJ_ITEMS = [
+    { id: "aj-train", t: "Training done", d: "Navigation, first aid, cooking, river safety. Usually run by school." },
+    { id: "aj-practice", t: "Practice journey done", d: "A supervised trial run of the full two days and one night." },
+    { id: "aj-qualify", t: "Qualifying journey done", d: "The real one. Your team plans it, walks it and reports on it." }
+  ];
+
+  var GEAR_ITEMS = [
+    { id: "g-pack", t: "Pack (40 to 60 litres)", d: "" },
+    { id: "g-bag", t: "Sleeping bag and mat", d: "" },
+    { id: "g-layers", t: "Warm layers, no cotton", d: "Merino or polypro base, fleece, beanie and gloves." },
+    { id: "g-rain", t: "Raincoat and overtrousers", d: "" },
+    { id: "g-boots", t: "Boots, worn in", d: "" },
+    { id: "g-torch", t: "Headtorch and spare batteries", d: "" },
+    { id: "g-water", t: "Water bottles and snacks", d: "" },
+    { id: "g-cook", t: "Cooker, fuel and food", d: "Usually shared across the team." },
+    { id: "g-aid", t: "First aid kit", d: "" },
+    { id: "g-map", t: "Map and compass", d: "Phones die, paper does not." }
+  ];
+
+  var STEP_ITEMS = [
+    { id: "s-signup", t: "Sign up at school", d: "Ask the Award coordinator at Whakatipu High and pay the Bronze registration." },
+    { id: "s-orb", t: "Get your ORB login", d: "The Online Record Book at onlinerecordbook.org is where everything official lives." },
+    { id: "s-pick", t: "Pick your three activities", d: "One each for Physical, Skill and Service, and choose the six month one." },
+    { id: "s-assessors", t: "Line up an assessor for each", d: "Ski coach, piano teacher, service supervisor. Not Mum or Dad." },
+    { id: "s-goals", t: "Set a goal for each activity", d: "Written in the ORB. Something you can clearly improve at." },
+    { id: "s-log", t: "Log every week", d: "In the ORB and in this app. Little and often beats a big catch-up." },
+    { id: "s-aj", t: "Plan the Adventurous Journey", d: "Ask which term the school runs Bronze journeys and get it in the calendar." },
+    { id: "s-reports", t: "Collect assessor reports", d: "When a section finishes, send your assessor the ORB link to sign off." },
+    { id: "s-done", t: "Bronze complete", d: "All sections signed off and approved. Silver opens at 15." }
+  ];
+  var MISSION_IDS = ["s-signup", "s-orb", "s-pick", "s-assessors", "s-goals"];
+
+  var BADGES = [
+    { id: "b-basecamp", ico: "⛺", name: "Base Camp", desc: "Signed up at school", test: function () { return !!state.checks["s-signup"]; } },
+    { id: "b-orb", ico: "📖", name: "On the Book", desc: "Got your ORB login", test: function () { return !!state.checks["s-orb"]; } },
+    { id: "b-route", ico: "🧭", name: "Route Chosen", desc: "Activities, assessors and goals sorted", test: function () { return !!(state.checks["s-pick"] && state.checks["s-assessors"] && state.checks["s-goals"]); } },
+    { id: "b-ski", ico: "🎿", name: "First Tracks", desc: "First Physical week logged", test: function () { return state.weeks.physical >= 1; } },
+    { id: "b-piano", ico: "🎹", name: "First Notes", desc: "First Skill week logged", test: function () { return state.weeks.skill >= 1; } },
+    { id: "b-service", ico: "🤝", name: "Good Sort", desc: "First Service week logged. The hard one!", test: function () { return state.weeks.service >= 1; } },
+    { id: "b-triple", ico: "⚡", name: "Triple Week", desc: "All three sections logged in one week", test: hasTripleWeek },
+    { id: "b-streak", ico: "🔥", name: "On a Roll", desc: "Four weeks in a row", test: function () { return streak() >= 4; } },
+    { id: "b-half", ico: "⛰️", name: "Halfway Up", desc: "874 m climbed", test: function () { return altitude() >= SUMMIT / 2; } },
+    { id: "b-practice", ico: "🥾", name: "Practice Run", desc: "Practice journey done", test: function () { return !!state.checks["aj-practice"]; } },
+    { id: "b-qualify", ico: "🏕️", name: "Qualified", desc: "Qualifying journey done", test: function () { return !!state.checks["aj-qualify"]; } },
+    { id: "b-summit", ico: "🏅", name: "Summit: Bronze", desc: "Every section and the Journey complete", test: function () {
+        var s = SECS.every(function (x) { return state.weeks[x] >= target(x); });
+        return s && !!state.checks["aj-train"] && !!state.checks["aj-practice"] && !!state.checks["aj-qualify"];
+      } }
+  ];
+
+  var state = load();
+
+  function load() {
+    var base = {
+      big6: "physical",
+      weeks: { physical: 0, skill: 0, service: 0 },
+      checks: {},
+      goals: { physical: "", skill: "", service: "" },
+      notes: { physical: [], skill: [], service: [] },
+      logs: { physical: [], skill: [], service: [] },
+      seen: null
+    };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        base.big6 = s.big6 || base.big6;
+        if (s.weeks) SECS.forEach(function (x) { base.weeks[x] = s.weeks[x] || 0; });
+        base.checks = s.checks || {};
+        if (s.goals) SECS.forEach(function (x) { base.goals[x] = s.goals[x] || ""; });
+        if (s.notes) SECS.forEach(function (x) { base.notes[x] = s.notes[x] || []; });
+        if (s.logs) SECS.forEach(function (x) { base.logs[x] = s.logs[x] || []; });
+        if (s.seen) base.seen = s.seen;
+      }
+    } catch (e) {}
+    return base;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function target(sec) { return state.big6 === sec ? 26 : 13; }
+
+  function weekIdx(ts) {
+    var d = new Date(ts);
+    var days = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+    return Math.floor((days - 4) / 7);
+  }
+
+  function streak() {
+    var set = {};
+    SECS.forEach(function (s) { state.logs[s].forEach(function (t) { set[weekIdx(t)] = true; }); });
+    var cur = weekIdx(Date.now());
+    var start = set[cur] ? cur : (set[cur - 1] ? cur - 1 : null);
+    if (start === null) return 0;
+    var n = 0;
+    while (set[start - n]) n++;
+    return n;
+  }
+
+  function hasTripleWeek() {
+    var sets = SECS.map(function (s) {
+      var o = {};
+      state.logs[s].forEach(function (t) { o[weekIdx(t)] = true; });
+      return o;
+    });
+    for (var w in sets[0]) { if (sets[1][w] && sets[2][w]) return true; }
+    return false;
+  }
+
+  function altitude() {
+    var m = 0;
+    SECS.forEach(function (s) { m += Math.min(state.weeks[s], target(s)) * M_PER_WEEK; });
+    STEP_ITEMS.forEach(function (it) { if (state.checks[it.id]) m += M_PER_STEP; });
+    for (var id in M_AJ) { if (state.checks[id]) m += M_AJ[id]; }
+    return Math.min(m, SUMMIT);
+  }
+
+  function fmtDate(ts, withYear) {
+    var d = new Date(ts);
+    return d.getDate() + " " + MONTHS[d.getMonth()] + (withYear ? " " + d.getFullYear() : "");
+  }
+
+  // ---------- rendering ----------
+
+  var ridge = document.getElementById("ridge");
+  var ridgeDone = document.getElementById("ridgedone");
+  var ridgeLen = ridgeDone.getTotalLength();
+  ridgeDone.style.strokeDasharray = ridgeLen;
+
+  function renderMountain() {
+    var alt = altitude();
+    var pct = alt / SUMMIT;
+    ridgeDone.style.strokeDashoffset = ridgeLen * (1 - pct);
+    var p = ridge.getPointAtLength(ridgeLen * pct);
+    var climber = document.getElementById("climber");
+    climber.setAttribute("cx", p.x);
+    climber.setAttribute("cy", p.y);
+    document.getElementById("flag").setAttribute("opacity", pct >= 1 ? "1" : "0.35");
+    document.getElementById("altnow").textContent = alt.toLocaleString("en-NZ") + " m";
+
+    var chips = [];
+    var wDone = 0, wTotal = 0;
+    SECS.forEach(function (s) { wDone += Math.min(state.weeks[s], target(s)); wTotal += target(s); });
+    chips.push('<span class="chip">' + wDone + " of " + wTotal + " weeks</span>");
+    var st = streak();
+    if (st >= 2) chips.push('<span class="chip hot">🔥 ' + st + "-week streak</span>");
+    var remaining = 0;
+    SECS.forEach(function (s) { remaining = Math.max(remaining, target(s) - Math.min(state.weeks[s], target(s))); });
+    if (wDone > 0 && remaining > 0) {
+      chips.push('<span class="chip">On this pace: sections done by ' + fmtDate(Date.now() + remaining * 7 * 86400000, true) + "</span>");
+    }
+    if (remaining === 0 && wDone > 0) chips.push('<span class="chip hot">All weeks banked!</span>');
+    document.getElementById("chiprow").innerHTML = chips.join("");
+  }
+
+  function renderSection(sec) {
+    var tgt = target(sec);
+    var done = Math.min(state.weeks[sec], tgt);
+    var dots = document.getElementById("dots-" + sec);
+    dots.innerHTML = "";
+    for (var i = 0; i < tgt; i++) {
+      var d = document.createElement("span");
+      d.className = "dot" + (i < done ? " filled" : (i === done ? " next" : ""));
+      dots.appendChild(d);
+    }
+    document.getElementById("count-" + sec).textContent = done + " of " + tgt + " weeks";
+    var tag = document.getElementById("tag-" + sec);
+    tag.textContent = tgt === 26 ? "6 months" : "3 months";
+    tag.className = "tag" + (tgt === 26 ? " big6" : "");
+    document.getElementById("done-" + sec).hidden = done < tgt;
+    renderNotes(sec);
+  }
+
+  function renderNotes(sec) {
+    var line = document.getElementById("notes-" + sec);
+    var list = state.notes[sec];
+    if (!list.length) { line.hidden = true; return; }
+    line.hidden = false;
+    var last = list[list.length - 1];
+    document.getElementById("noteslatest-" + sec).textContent =
+      list.length + (list.length === 1 ? " note" : " notes") + " · " + fmtDate(last.t) + ": " + last.n;
+  }
+
+  function renderMission() {
+    var done = MISSION_IDS.filter(function (id) { return state.checks[id]; }).length;
+    document.getElementById("missiontag").textContent = done + " of 5";
+    document.getElementById("missionfill").style.width = (done / 5 * 100) + "%";
+    document.getElementById("missiondone").hidden = done < 5;
+    document.getElementById("missionlist").style.display = done < 5 ? "" : "none";
+  }
+
+  function renderBig6() {
+    document.querySelectorAll("[data-big6]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-big6") === state.big6);
+    });
+  }
+
+  function renderBadges(celebrate) {
+    var grid = document.getElementById("badgegrid");
+    grid.innerHTML = "";
+    var earned = 0;
+    var fresh = [];
+    BADGES.forEach(function (b) {
+      var on = b.test();
+      if (on) {
+        earned++;
+        if (state.seen.indexOf(b.id) === -1) { state.seen.push(b.id); fresh.push(b); }
+      }
+      var el = document.createElement("div");
+      el.className = "badge " + (on ? "earned" : "locked");
+      el.innerHTML = '<div class="bico">' + b.ico + '</div><div class="bname">' + b.name + '</div><div class="bdesc">' + b.desc + "</div>";
+      grid.appendChild(el);
+    });
+    document.getElementById("badgecount").textContent = earned + " of " + BADGES.length;
+    if (fresh.length && celebrate) {
+      save();
+      toast("Badge earned: " + fresh[0].ico + " " + fresh[0].name + (fresh.length > 1 ? " +" + (fresh.length - 1) + " more" : ""));
+      confetti();
+    }
+  }
+
+  function renderAll(celebrate) {
+    SECS.forEach(renderSection);
+    renderBig6();
+    renderMission();
+    renderMountain();
+    renderBadges(celebrate !== false);
+  }
+
+  // ---------- feedback ----------
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function confetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = document.getElementById("confetti");
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    var ctx = c.getContext("2d");
+    var colors = ["#a4692f", "#c98a4b", "#e0a468", "#3e7c5b", "#f0e2d2"];
+    var parts = [];
+    for (var i = 0; i < 90; i++) {
+      parts.push({
+        x: c.width / 2 + (Math.random() - 0.5) * 120,
+        y: c.height * 0.35,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 9 - 3,
+        s: Math.random() * 6 + 3,
+        col: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI
+      });
+    }
+    var start = null;
+    function frame(ts) {
+      if (!start) start = ts;
+      var el = ts - start;
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.rot += 0.1;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+        ctx.restore();
+      });
+      if (el < 1600) requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, c.width, c.height); c.width = 0; c.height = 0; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { fallbackCopy(text, okMsg); });
+    } else fallbackCopy(text, okMsg);
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("Could not copy, sorry"); }
+    document.body.removeChild(ta);
+  }
+
+  // ---------- checklists ----------
+
+  function buildChecklist(containerId, items) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = "";
+    items.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.className = "check" + (state.checks[item.id] ? " done" : "");
+      btn.setAttribute("data-check-id", item.id);
+      btn.setAttribute("aria-pressed", state.checks[item.id] ? "true" : "false");
+      btn.innerHTML =
+        '<span class="box" aria-hidden="true">&#10003;</span>' +
+        '<span class="lbl"><strong>' + item.t + "</strong>" +
+        (item.d ? "<span>" + item.d + "</span>" : "") + "</span>";
+      btn.addEventListener("click", function () {
+        state.checks[item.id] = !state.checks[item.id];
+        save();
+        document.querySelectorAll('[data-check-id="' + item.id + '"]').forEach(function (twin) {
+          twin.classList.toggle("done", !!state.checks[item.id]);
+          twin.setAttribute("aria-pressed", state.checks[item.id] ? "true" : "false");
+        });
+        renderMission();
+        renderMountain();
+        renderBadges(true);
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function buildAllChecklists() {
+    buildChecklist("missionlist", STEP_ITEMS.filter(function (i) { return MISSION_IDS.indexOf(i.id) !== -1; }));
+    buildChecklist("ajlist", AJ_ITEMS);
+    buildChecklist("ajlist2", AJ_ITEMS);
+    buildChecklist("gearlist", GEAR_ITEMS);
+    buildChecklist("stepslist", STEP_ITEMS);
+  }
+
+  // ---------- events ----------
+
+  document.querySelectorAll("[data-plus]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-plus");
+      if (state.weeks[s] >= target(s)) return;
+      state.weeks[s]++;
+      state.logs[s].push(Date.now());
+      save();
+      renderAll(true);
+      var form = document.getElementById("noteform-" + s);
+      form.classList.add("open");
+      document.getElementById("noteinput-" + s).focus();
+    });
+  });
+
+  document.querySelectorAll("[data-minus]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-minus");
+      if (state.weeks[s] <= 0) return;
+      state.weeks[s]--;
+      state.logs[s].pop();
+      save();
+      document.getElementById("noteform-" + s).classList.remove("open");
+      renderAll(false);
+    });
+  });
+
+  document.querySelectorAll("[data-notesave]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-notesave");
+      var input = document.getElementById("noteinput-" + s);
+      var txt = input.value.trim();
+      if (txt) {
+        state.notes[s].push({ t: Date.now(), n: txt });
+        save();
+        renderNotes(s);
+      }
+      input.value = "";
+      document.getElementById("noteform-" + s).classList.remove("open");
+    });
+  });
+
+  document.querySelectorAll("[data-notecopy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-notecopy");
+      var name = s === "physical" ? "Physical Recreation" : s === "skill" ? "Skill" : "Voluntary Service";
+      var lines = state.notes[s].map(function (n) { return fmtDate(n.t, true) + ": " + n.n; });
+      copyText(name + " log\n" + lines.join("\n"), "Notes copied, paste into the ORB");
+    });
+  });
+
+  document.querySelectorAll("[data-goal]").forEach(function (inp) {
+    inp.value = state.goals[inp.getAttribute("data-goal")] || "";
+    inp.addEventListener("change", function () {
+      state.goals[inp.getAttribute("data-goal")] = inp.value.trim();
+      save();
+    });
+  });
+
+  document.querySelectorAll("[data-big6]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.big6 = b.getAttribute("data-big6");
+      save();
+      renderAll(false);
+    });
+  });
+
+  document.getElementById("backupbtn").addEventListener("click", function () {
+    copyText(JSON.stringify(state), "Backup copied, paste it somewhere safe");
+  });
+
+  document.getElementById("restorebtn").addEventListener("click", function () {
+    var raw = document.getElementById("pastebox").value.trim();
+    if (!raw) { toast("Paste a backup code first"); return; }
+    try {
+      var s = JSON.parse(raw);
+      if (!s || !s.weeks) throw new Error("bad");
+      localStorage.setItem(KEY, JSON.stringify(s));
+      toast("Restored!");
+      setTimeout(function () { location.reload(); }, 600);
+    } catch (e) {
+      toast("That code did not work, check the whole thing pasted");
+    }
+  });
+
+  document.querySelectorAll(".tabbtn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var tab = b.getAttribute("data-tab");
+      document.querySelectorAll(".tabbtn").forEach(function (x) { x.classList.toggle("on", x === b); });
+      document.querySelectorAll(".tabpane").forEach(function (p) {
+        p.classList.toggle("on", p.id === "pane-" + tab);
+      });
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // ---------- init ----------
+
+  if (state.seen === null) {
+    state.seen = BADGES.filter(function (b) { return b.test(); }).map(function (b) { return b.id; });
+    save();
+  }
+  buildAllChecklists();
+  renderAll(false);
+})();
+</script>
