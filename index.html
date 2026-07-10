@@ -1,4 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bronze | Duke of Ed</title>
+<meta name="theme-color" content="#16202c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root {
     --ground: #f6f8fa;
@@ -407,6 +418,8 @@
   .tabpane { display: none; flex-direction: column; gap: 16px; }
   .tabpane.on { display: flex; }
 </style>
+</head>
+<body>
 
 <div id="app">
   <header>
@@ -1093,5 +1106,11 @@
   }
   buildAllChecklists();
   renderAll(false);
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    try { navigator.serviceWorker.register("./sw.js"); } catch (e) {}
+  }
 })();
 </script>
+</body>
+</html>
